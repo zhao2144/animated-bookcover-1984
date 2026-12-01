@@ -1,0 +1,158 @@
+
+
+body {
+    margin: 0;
+    background-color: #d9d9d9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.book-cover {
+    width: 530px;
+    height: 750px;
+    background-color: #202020;
+    position: relative;
+    overflow: hidden;
+}
+
+.author {
+    position: absolute;
+    top: 75px;
+    width: 100%;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: #deded9;
+}
+
+.title {
+    position: absolute;
+    top: 110px;
+    width: 100%;
+    text-align: center;
+    font-family: "Arial Black", sans-serif;
+    font-weight: 900;
+    font-size: 140px;
+    color: #a8322c;
+}
+
+.beam {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    bottom: 0;
+    left: 105px;
+    background-color: #a8322c;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    transform-origin: top center;
+    animation: light 5s ease-in-out infinite;
+
+}
+
+
+.eye {
+    position: absolute;
+    width: 195px;
+    height: 195px;
+    top: 290px;
+    left: 167.5px;
+    background-color: #eae9e1;
+    border-radius: 75% 0;
+    transform: rotate(45deg);
+    overflow: hidden;
+    animation: blink 5s infinite;
+}
+
+
+.iris {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    background-color: #a8322c;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.pupil {
+    position: absolute;
+    width: 72px;
+    height: 72px;
+    background-color: #202020;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+@keyframes light {
+    0% {
+        transform: scale(0.04);
+        opacity: 0.4;
+    }
+
+    65% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    85% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.04);
+        opacity: 0.4;
+    }
+}
+
+
+@keyframes blink {
+    0%, 40%, 46%, 90%, 96%, 100% {
+        transform: scaleY(1) rotate(45deg);
+    }
+
+    43%, 93% {
+        transform: scaleY(0.02) rotate(45deg);
+    }
+}
+
+
+.scan-line {
+    position: absolute;
+    width: 150%;
+    height: 3px;
+    left: -25%;
+    top: 0;
+    background-color: #fff7e5;
+    box-shadow: 0 0 12px 4px #ff3838;
+    transform: rotate(-45deg);
+    z-index: 5;
+    animation: scanning 2.5s linear infinite;
+}
+
+@keyframes scanning {
+    0% {
+        top: -30%;
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 130%;
+        opacity: 0;
+    }
+}
